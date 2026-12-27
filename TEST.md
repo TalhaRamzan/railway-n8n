@@ -26,3 +26,10 @@ Fresh-user test (template deployed into a new empty project, like a user would):
 - Test project deleted afterwards.
 
 Not tested: Railway metrics (API returned "Not Authorized" for our token), so memory use wasn't measured.
+
+## 2026-12-28 (later): 1 GB (Trial) check
+
+- Fresh deploy from the published template `n8n-postgres-task-runners`: all 3 SUCCESS.
+- All services at 1 GB / 2 vCPU + new deployments: SUCCESS, `/healthz/readiness` ok, owner setup, JS + Python workflow
+  `{"js":42,"py":45}`, 40 parallel webhook runs all 200, no heap errors. PASS
+- Test project deleted.

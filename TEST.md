@@ -33,3 +33,17 @@ Not tested: Railway metrics (API returned "Not Authorized" for our token), so me
 - All services at 1 GB / 2 vCPU + new deployments: SUCCESS, `/healthz/readiness` ok, owner setup, JS + Python workflow
   `{"js":42,"py":45}`, 40 parallel webhook runs all 200, no heap errors. PASS
 - Test project deleted.
+
+## 2026-12-31 / 2027-01-01: update 3.7.6 -> 3.7.9 (n8n and runners)
+
+Template `n8n-postgres-task-runners`: both images changed in the composer to 3.7.9 (digest-pinned) and applied.
+- Fresh deploy from the template into an empty project, zero inputs: all 3 services SUCCESS.
+- All 3 services limited to 0.5 GB / 1 vCPU + new deployments before the first-run setup: all SUCCESS. Log: `Version: 3.7.9`,
+  runners `launcher-javascript` and `launcher-python` registered. `/healthz/readiness` ok. PASS
+- Owner setup + login, webhook -> JS -> Python workflow: `{"js":42,"py":45}`. 40 parallel webhook runs: all 200. PASS
+- Restart (new deployment of n8n): readiness ok, login 200, workflow `{"js":42,"py":45}`. For a few seconds right after the
+  restart one run returned "Error in workflow" until the runners reconnected (they retry every 5 s); then all fine. PASS
+- Logs: no FATAL / heap / out-of-memory / kill lines in any service. PASS
+- New deprecation notes in the n8n log (no effect today): `WEBHOOK_URL` -> use `N8N_WEBHOOK_URL`, and "Running n8n
+  outside a container is deprecated" (n8n's container detection on Railway). To watch in later n8n versions.
+- Test project deleted.

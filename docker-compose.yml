@@ -6,7 +6,7 @@ services:
       POSTGRES_PASSWORD: change-me
     volumes: [pgdata:/var/lib/postgresql]
   n8n:
-    image: n8nio/n8n:3.7.6@sha256:159f0a34add1ebc16dfc788997f2c2d7efafc505527ce735564245520df7d7b4
+    image: n8nio/n8n:3.7.9@sha256:99c1425f3661ec39acabcb81d0155957a928e4b56a484c29cf15272bb1153bdc
     ports: ["5678:5678"]
     environment:
       DB_TYPE: postgresdb
@@ -23,7 +23,7 @@ services:
       N8N_DIAGNOSTICS_ENABLED: "false"
     depends_on: [postgres]
   runners:
-    image: n8nio/runners:3.7.6@sha256:1f05131bfb134baeb44e393528e178e5d3e85457fa1b47312c089198035f0c44
+    image: n8nio/runners:3.7.9@sha256:50b59dc50e2c07326c24805b42aff73be3021e584ba6ada21412814f1a360d36
     environment:
       N8N_RUNNERS_TASK_BROKER_URI: http://n8n:5679
       N8N_RUNNERS_AUTH_TOKEN: change-me-too

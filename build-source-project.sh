@@ -2,8 +2,8 @@
 # Build the n8n template-source project (n8n main + external task runners + Postgres) without deploying the app.
 source /Users/macbookpro/Desktop/railway-templates/_publish/lib.sh
 D=$SP/tpl-n8n; rm -rf $D; mkdir -p $D; cd $D
-N8N_IMG='n8nio/n8n:3.7.6@sha256:159f0a34add1ebc16dfc788997f2c2d7efafc505527ce735564245520df7d7b4'
-RUN_IMG='n8nio/runners:3.7.6@sha256:1f05131bfb134baeb44e393528e178e5d3e85457fa1b47312c089198035f0c44'
+N8N_IMG='n8nio/n8n:3.7.9@sha256:99c1425f3661ec39acabcb81d0155957a928e4b56a484c29cf15272bb1153bdc'
+RUN_IMG='n8nio/runners:3.7.9@sha256:50b59dc50e2c07326c24805b42aff73be3021e584ba6ada21412814f1a360d36'
 sleep 31
 railway init --name "${PROJECT_NAME:-n8n}" --workspace "talharamzan's Projects" --json 2>&1 | tail -1
 add_pg

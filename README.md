@@ -8,10 +8,10 @@ the n8n editor, external task runners for Code nodes (JavaScript **and** Python)
 > **Unofficial community template.** Not made, endorsed or supported by n8n GmbH.
 > For problems with n8n itself, use the [upstream repository](https://github.com/n8n-io/n8n) or the n8n forum.
 
-**Version:** n8n `3.7.6` (stable, Dec 2026), both images pinned by digest:
+**Version:** n8n `3.7.9` (stable, Dec 2026), both images pinned by digest:
 
-- `n8nio/n8n:3.7.6@sha256:159f0a34add1ebc16dfc788997f2c2d7efafc505527ce735564245520df7d7b4`
-- `n8nio/runners:3.7.6@sha256:1f05131bfb134baeb44e393528e178e5d3e85457fa1b47312c089198035f0c44`
+- `n8nio/n8n:3.7.9@sha256:99c1425f3661ec39acabcb81d0155957a928e4b56a484c29cf15272bb1153bdc`
+- `n8nio/runners:3.7.9@sha256:50b59dc50e2c07326c24805b42aff73be3021e584ba6ada21412814f1a360d36`
 - `postgres:17.11@sha256:ff87138949ad9a46f32ff23bd6852b52ce024a13dffe9b4087be98292cdd3b4f`
 
 ## What you get
